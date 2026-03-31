@@ -5,12 +5,12 @@ public class Assignment {
 
     private int assignmentId;
     private String title;
-    private double maxPoints;
+    private int totalQuestions;
 
-    public Assignment(int assignmentId, String title, double maxPoints) {
+    public Assignment(int assignmentId, String title, int totalQuestions) {
         this.assignmentId = assignmentId;
         this.title = title;
-        this.maxPoints = maxPoints;
+        this.totalQuestions = totalQuestions;
     }
 
     public int getAssignmentId() {
@@ -21,14 +21,14 @@ public class Assignment {
         return title;
     }
 
-    public double getMaxPoints() {
-        return maxPoints;
+    public int getTotalQuestions() {
+        return totalQuestions;
     }
 
     @Override
     public String toString() {
         return "Assignment ID: " + assignmentId +
                 ", Title: " + title +
-                ", Max Points: " + maxPoints;
+                ", Total Questions: " + totalQuestions;
     }
 }

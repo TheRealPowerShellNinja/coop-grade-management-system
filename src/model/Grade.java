@@ -6,13 +6,13 @@ public class Grade {
     private Student student;
     private Course course;
     private Assignment assignment;
-    private double score;
+    private int correctAnswers;
 
-    public Grade(Student student, Course course, Assignment assignment, double score) {
+    public Grade(Student student, Course course, Assignment assignment, int correctAnswers) {
         this.student = student;
         this.course = course;
         this.assignment = assignment;
-        this.score = score;
+        this.correctAnswers = correctAnswers;
     }
 
     public Student getStudent() {
@@ -27,8 +27,8 @@ public class Grade {
         return assignment;
     }
 
-    public double getScore() {
-        return score;
+    public int getCorrectAnswers() {
+        return correctAnswers;
     }
 
     @Override
@@ -36,6 +36,6 @@ public class Grade {
         return "Student: " + student.getFirstName() + " " + student.getLastName() +
                 ", Course: " + course.getCourseName() +
                 ", Assignment: " + assignment.getTitle() +
-                ", Score: " + score;
+                ", Correct Answers: " + correctAnswers;
     }
 }

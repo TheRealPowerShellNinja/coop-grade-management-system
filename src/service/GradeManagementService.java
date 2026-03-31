@@ -1,6 +1,5 @@
 package service;
 
-
 import model.Student;
 import model.Course;
 import model.Assignment;
@@ -55,10 +54,10 @@ public class GradeManagementService {
         }
     }
 
-    public void addAssignmentToCourse(int courseId, int assignmentId, String title, double maxPoints) {
+    public void addAssignmentToCourse(int courseId, int assignmentId, String title, int totalQuestions) {
         for (Course course : courses) {
             if (course.getCourseId() == courseId) {
-                Assignment assignment = new Assignment(assignmentId, title, maxPoints);
+                Assignment assignment = new Assignment(assignmentId, title, totalQuestions);
                 course.addAssignment(assignment);
                 return;
             }
@@ -79,7 +78,7 @@ public class GradeManagementService {
     }
 
     // Grades
-    public void recordGrade(int studentId, int courseId, int assignmentId, double score) {
+    public void recordGrade(int studentId, int courseId, int assignmentId, int correctAnswers) {
         Student foundStudent = null;
         Course foundCourse = null;
         Assignment foundAssignment = null;
@@ -107,36 +106,49 @@ public class GradeManagementService {
         }
 
         if (foundStudent != null && foundCourse != null && foundAssignment != null) {
-            Grade grade = new Grade(foundStudent, foundCourse, foundAssignment, score);
+            Grade grade = new Grade(foundStudent, foundCourse, foundAssignment, correctAnswers);
             grades.add(grade);
         } else {
             System.out.println("Unable to record grade. Student, course, or assignment not found.");
         }
     }
 
+    public void printAllGrades() {
+        for (Grade grade : grades) {
+            double percentage = ((double) grade.getCorrectAnswers() / grade.getAssignment().getTotalQuestions()) * 100;
+            String formattedPercentage = String.format("%.1f", percentage);
+
+            System.out.println(
+                    "Student: " + grade.getStudent().getFirstName() + " " + grade.getStudent().getLastName() +
+                            ", Course: " + grade.getCourse().getCourseName() +
+                            ", Assignment: " + grade.getAssignment().getTitle() +
+                            ", Correct Answers: " + grade.getCorrectAnswers() +
+                            "/" + grade.getAssignment().getTotalQuestions() +
+                            ", Percentage: " + formattedPercentage + "%"
+            );
+        }
+    }
+
     public void printStudentAverageForCourse(int studentId, int courseId) {
-        double total = 0;
+        double totalPercentage = 0;
         int count = 0;
 
         for (Grade grade : grades) {
             if (grade.getStudent().getStudentId() == studentId &&
                     grade.getCourse().getCourseId() == courseId) {
-                total += grade.getScore();
+
+                double percentage = ((double) grade.getCorrectAnswers() / grade.getAssignment().getTotalQuestions()) * 100;
+                totalPercentage += percentage;
                 count++;
             }
         }
 
         if (count > 0) {
-            double average = total / count;
-            System.out.println("Average: " + average);
+            double average = totalPercentage / count;
+            String formattedAverage = String.format("%.1f", average);
+            System.out.println("Average: " + formattedAverage + "%");
         } else {
             System.out.println("No grades found for that student in that course.");
-        }
-    }
-
-    public void printAllGrades() {
-        for (Grade grade : grades) {
-            System.out.println(grade);
         }
     }
 }
